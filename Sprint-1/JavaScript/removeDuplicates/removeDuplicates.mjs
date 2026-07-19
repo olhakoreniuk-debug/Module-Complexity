@@ -1,36 +1,17 @@
 /**
  * Remove duplicate values from a sequence, preserving the order of the first occurrence of each value.
  *
- * Time Complexity:
- * Space Complexity:
- * Optimal Time Complexity:
+ * Original Time Complexity: O(n^2) in the worst case because every new item
+ * may be compared with all previously collected unique items.
+ * Original Space Complexity: O(n) for the array of unique items.
+ * Refactored Time Complexity: O(n) on average because constructing a Set
+ * visits each item once and Set insertion takes O(1) on average.
+ * Refactored Space Complexity: O(n) for the Set and returned array.
+ * Optimal Time Complexity: O(n), since every input item must be examined.
  *
  * @param {Array} inputSequence - Sequence to remove duplicates from
  * @returns {Array} New sequence with duplicates removed
  */
 export function removeDuplicates(inputSequence) {
-  const uniqueItems = [];
-
-  for (
-    let currentIndex = 0;
-    currentIndex < inputSequence.length;
-    currentIndex++
-  ) {
-    let isDuplicate = false;
-    for (
-      let compareIndex = 0;
-      compareIndex < uniqueItems.length;
-      compareIndex++
-    ) {
-      if (inputSequence[currentIndex] === uniqueItems[compareIndex]) {
-        isDuplicate = true;
-        break;
-      }
-    }
-    if (!isDuplicate) {
-      uniqueItems.push(inputSequence[currentIndex]);
-    }
-  }
-
-  return uniqueItems;
+  return [...new Set(inputSequence)];
 }
