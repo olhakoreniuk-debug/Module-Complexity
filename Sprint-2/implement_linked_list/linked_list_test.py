@@ -34,6 +34,33 @@ class LinkedListTest(unittest.TestCase):
         self.assertIsNone(b.next)
         self.assertIsNone(b.previous)
 
+    def test_pop_tail_from_empty_list(self):
+        l = LinkedList()
+
+        self.assertIsNone(l.pop_tail())
+
+    def test_pop_only_node_empties_list(self):
+        l = LinkedList()
+        l.push_head("a")
+
+        self.assertEqual(l.pop_tail(), "a")
+        self.assertIsNone(l.head)
+        self.assertIsNone(l.tail)
+
+    def test_remove_head(self):
+        l = LinkedList()
+        a = l.push_head("a")
+        b = l.push_head("b")
+        c = l.push_head("c")
+
+        l.remove(c)
+
+        self.assertEqual(l.head, b)
+        self.assertEqual(l.tail, a)
+        self.assertIsNone(b.previous)
+        self.assertEqual(b.next, a)
+        self.assertEqual(a.previous, b)
+
 
 if __name__ == "__main__":
     unittest.main()
