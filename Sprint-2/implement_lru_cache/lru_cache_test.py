@@ -54,6 +54,33 @@ class LruCacheTest(unittest.TestCase):
         self.assertEqual(cache.get("a"), 1)
         self.assertEqual(cache.get("c"), 3)
 
+    def test_negative_limit_is_error(self):
+        self.assertRaises(ValueError, lambda: LruCache(limit=-1))
+
+    def test_updating_value_marks_key_as_recently_used(self):
+        cache = LruCache(limit=2)
+        cache.set("a", 1)
+        cache.set("b", 2)
+
+        cache.set("a", 10)
+        cache.set("c", 3)
+
+        self.assertEqual(cache.get("a"), 10)
+        self.assertIsNone(cache.get("b"))
+        self.assertEqual(cache.get("c"), 3)
+
+    def test_missing_get_does_not_change_eviction_order(self):
+        cache = LruCache(limit=2)
+        cache.set("a", 1)
+        cache.set("b", 2)
+
+        self.assertIsNone(cache.get("missing"))
+        cache.set("c", 3)
+
+        self.assertIsNone(cache.get("a"))
+        self.assertEqual(cache.get("b"), 2)
+        self.assertEqual(cache.get("c"), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
