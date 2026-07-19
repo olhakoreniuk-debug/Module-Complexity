@@ -7,12 +7,12 @@ def find_longest_common_prefix(strings: List[str]):
 
     In the event that an empty list, a list containing one string, or a list of strings with no common prefixes is passed, the empty string will be returned.
     """
+    sorted_strings = sorted(strings)
     longest = ""
-    for string_index, string in enumerate(strings):
-        for other_string in strings[string_index+1:]:
-            common = find_common_prefix(string, other_string)
-            if len(common) > len(longest):
-                longest = common
+    for string, other_string in zip(sorted_strings, sorted_strings[1:]):
+        common = find_common_prefix(string, other_string)
+        if len(common) > len(longest):
+            longest = common
     return longest
 
 
